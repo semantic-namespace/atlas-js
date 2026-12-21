@@ -77,7 +77,7 @@ function options(ctx) {
 
 const cache = new Map(); // what reading the upstream gave, by its files' mtimes
 
-/** The text of a url: ["co" "yorba" :co.yorba.domain/user-id] -> "/co/yorba/:user-id". */
+/** The text of a url: ["shop" "users" :shop.user/user-id] -> "/shop/users/:user-id". */
 function urlPath(ctx, url) {
   if (typeof url === 'string') return url;
   const segs = ctx.edn.itemsOf(url);

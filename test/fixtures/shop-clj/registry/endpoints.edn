@@ -1,7 +1,7 @@
 {:endpoint/order
- {:atlas/type :atlas/yorba-endpoint
+ {:atlas/type :atlas/endpoint
   :endpoint/method :get}
 
  :endpoint.post/orders
- {:atlas/type :atlas/yorba-endpoint
+ {:atlas/type :atlas/endpoint
   :endpoint/method :post}}
