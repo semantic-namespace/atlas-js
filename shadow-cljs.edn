@@ -1,7 +1,5 @@
-{:source-paths ["src" "../core/src"]
-
- :dependencies
- [[datascript "1.6.5"]]
+{;; sources and dependencies come from deps.edn: atlas core pinned by sha
+ :deps {:aliases [:shadow]}
 
  :builds
  {;; ─── Full build (registry + query + datalog + invariants) ───

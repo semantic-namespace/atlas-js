@@ -1,8 +1,8 @@
 # @semantic-namespace/atlas
 
-Atlas JS compiles the [Atlas](../README.md) Clojure(Script) library to an ES module. Load an EDN registry snapshot or build one from scratch, then query and reason about software architecture — in the browser or Node.js, no server required.
+Atlas JS compiles the [Atlas](https://github.com/semantic-namespace/atlas#readme) Clojure(Script) library to an ES module. Load an EDN registry snapshot or build one from scratch, then query and reason about software architecture — in the browser or Node.js, no server required.
 
-The same `.cljc` source that runs on the JVM is compiled to JS. Every function behaves identically in both runtimes. The [Clojure docs](../docs/) are the primary reference — see [Translating from Clojure](#translating-from-clojure) below.
+The same `.cljc` source that runs on the JVM is compiled to JS. Every function behaves identically in both runtimes. The [Clojure docs](https://github.com/semantic-namespace/atlas/tree/main/docs) are the primary reference — see [Translating from Clojure](#translating-from-clojure) below.
 
 ## Two Builds
 
@@ -141,7 +141,7 @@ See the [example/](./example/) folder for a working Node.js example using the [j
 ## API
 
 All functions are named exports from `@semantic-namespace/atlas`.
-Full documentation for each function lives in the [Clojure API reference](../docs/api-reference.md).
+Full documentation for each function lives in the [Clojure API reference](https://github.com/semantic-namespace/atlas/blob/main/docs/api-reference.md).
 
 | Group | Functions |
 |-------|-----------|
