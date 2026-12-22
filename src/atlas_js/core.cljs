@@ -317,7 +317,26 @@
 ;; Registry Introspection
 ;; =============================================================================
 
-(defn registered-types [] (to-js (registry/registered-types)))
+(defn registered-types
+  "The entity types in the loaded registry, sorted: each entity's :atlas/type,
+   or, for an entry whose props don't carry one, the member of its identity
+   that is a known type (another entity's :atlas/type, or an ontology's
+   :ontology/for). Ontology descriptors and :atlas/type meta-registrations
+   describe types and aren't counted. (registry/registered-types, deprecated,
+   read only the meta-registrations, which a loaded store doesn't carry.)"
+  []
+  (let [meta? #{:atlas/ontology :atlas/type}
+        reg @registry/registry
+        known (into (set (keep :atlas/type (vals reg)))
+                    (keep :ontology/for (vals (ont/all-ontologies))))]
+    (->> reg
+         (keep (fn [[identity props]]
+                 (or (:atlas/type props)
+                     (first (filter known identity)))))
+         (remove meta?)
+         distinct
+         sort
+         to-js)))
 (defn entity-type [identity] (to-js (registry/entity-type (js-set->clj-set identity))))
 (defn aspects [identity] (to-js (registry/aspects (js-set->clj-set identity))))
 (defn summary [] (to-js (analysis/summary)))

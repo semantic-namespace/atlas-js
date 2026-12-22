@@ -16,6 +16,14 @@ for (const build of ['../dist-slim/atlas.js', '../dist/atlas.js']) {
   assert.equal(atlas.loadStore(store), 3, `${build}: loadStore(object) skips non-entity paths`);
   assert.equal(atlas.loadStore(Object.values(store).slice(0, 2)), 3, `${build}: loadStore(array)`);
 
+  // the full build's datalog support registers its own :atlas/datalog-extractor entities
+  assert.deepEqual(
+    [...atlas.registeredTypes()],
+    [...(atlas.queryConsumersOf ? ['atlas/datalog-extractor'] : []),
+     'atlas/execution-function', 'atlas/structure-component'],
+    `${build}: registeredTypes lists the types of the entities in the registry`,
+  );
+
   const [, props] = atlas.findByDevId('fn/charge');
   assert.deepEqual(props['execution-function/context'], ['cart/total'], `${build}: findByDevId`);
   assert.equal(Object.keys(atlas.findByAspect('domain/billing')).length, 2, `${build}: findByAspect`);
