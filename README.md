@@ -158,6 +158,13 @@ Full documentation for each function lives in the [Clojure API reference](https:
 | Datalog *(full only)* | `queryEntitiesWithAspect`, `queryDependencies`, `queryReverseDependencies`, `queryUpstreamClosure`, `queryDownstreamClosure`, `queryProducersOf`, `queryConsumersOf`, `rebuildDatalog` |
 | Helpers | `toJS`, `toClj` |
 
+`registeredTypes()` lists the `:atlas/type` of the entities in the registry, sorted
+(ontology descriptors aside). An entry whose props carry no `:atlas/type` counts
+under the member of its identity that is a known type (another entity's
+`:atlas/type`, or an ontology's `:ontology/for`), and isn't counted otherwise.
+The full build's datalog support registers `atlas/datalog-extractor` entities of
+its own, so it lists that type too.
+
 ## How It Works
 
 ```
