@@ -3,7 +3,7 @@
 {:paths ["src"]
  :deps {io.github.semantic-namespace/atlas
         {:git/url "https://github.com/semantic-namespace/atlas"
-         :git/sha "553be419162f5003efc96e010130eb8ec155f5bc"
+         :git/sha "83797565f0187a2ff2212b479d2a338a0079f6ce"
          :deps/root "core"}}
  :aliases
  {:shadow {:extra-deps {thheller/shadow-cljs {:mvn/version "2.28.23"}}}
